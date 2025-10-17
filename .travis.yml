@@ -1,0 +1,26 @@
+# Config file for automatic testing at travis-ci.org
+# This file will be regenerated if you run travis_pypi_setup.py
+
+language: python
+python:
+  - 3.6
+  - 3.5
+  - 3.4
+  - 2.7
+
+# command to install dependencies, e.g. pip install -r requirements.txt --use-mirrors
+install: pip install -U tox-travis
+
+# command to run tests, e.g. python setup.py test
+script: tox
+
+# After you create the Github repo and add it to Travis, run the
+# travis_pypi_setup.py script to finish PyPI deployment setup
+deploy:
+  provider: pypi
+  distributions: sdist bdist_wheel
+  user: inhumantsar
+  password:
+    secure: G7l5MBcSihdkWYzhKpY2pre17arWGic6lekP921rkj0XXCCneFHfSuyGZYEqpnzf5fvllz7SN3uAR5wjZbtjSUrmpXfQYTp23IeqMluzSU5myUzK920NHMiejrxkdfV/6OIrS1akwNm1xqttiQZjKsB4faobwRDQsid/yr6IB6vvWpEOoruEGOsXs+xvCLTARobSyukAsUKMmAmYTY8oYh4JQKrCOwDfY6Wg4dtHgue54jwYWBTajU3mSyzpfS9wlKySMUv7z6RX4IB+NXseSkycc+0JV21MLVNWVY7vtf8xNgkW+ftQynsuSyNTwVdA2sLD+Z9HwfcWjWvjRQ9XWnnm3wkN+FfqEcpNgp6lOvl236cin2KhJxk2Lm2M5ROnQN/30poeTmdGmqvAF7M7i+4vC21mrotDyMQOQAEtYZRhR2sI2IRFisBvL2VPY+lEH49cUZHru+tBbEsVMkNohLYJDGiLH8oN6OG9FKq3ntEaRr6/v4BlT7sITY7kLZRkzEj9MSwom25jitLnyUuBiW3SqWlNrZHXJoXkTKeJkjWcHyBwMGTNf17E0JdwO2WOKjFvSFHOVAAhUEyoYsA2W/wumWd+bvnbMp0ept8dskqd8hu1JRS66lwexSY88SEZBE6HfaD4FhoVD33wccBdf6AxssJUUFn45WQ/1MhxJUk=
+  on:
+    tags: true
